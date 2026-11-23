@@ -38,6 +38,11 @@ describe('Statutory Sick Pay 2026/27 (GOV.UK)', () => {
   it('is the lower of the flat rate and 80 % of earnings', () => {
     expect(E.sspWeekly(1000)).toBe(P.ssp.weekly);
     expect(E.sspWeekly(100)).toBeCloseTo(80, 10);
+    // 2027/28 rates proposed by DWP (11 November 2026): SSP 127.55; ESA support = 98.90 + 52.10.
+    expect(E.sspWeekly(1000, '2027/28')).toBe(127.55);
+    expect(E.sspWeekly(100, '2027/28')).toBeCloseTo(80, 10);
+    expect(E.esaWeekly(30, 'support', 0, '2027/28')).toBeCloseTo(98.9 + 52.1, 10);
+    expect(E.esaWeekly(24, 'assessment', 0, '2027/28')).toBe(78.3);
     expect(E.sspWeekly(P.ssp.weekly / P.ssp.earningsShare)).toBeCloseTo(P.ssp.weekly, 10);
   });
 });

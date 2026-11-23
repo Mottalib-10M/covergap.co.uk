@@ -113,6 +113,18 @@ const SPECS: Record<string, MiniSpec> = {
     exemple: (v) => `an employee of ${formatNumber(v.age, 0)} on ${m(v.pay)} a month before tax, with ${m(v.need)} a month of outgoings and ${formatNumber(v.full, 0)} weeks of full company sick pay`,
     portes: [{ label: 'Employee of 40, 4 weeks of company pay', v: { age: 40, full: SD.full, half: 0 } }, { label: 'Under 25', v: { age: 24, full: SD.full, half: 0 } }, { label: 'Generous employer: 13 weeks full, 13 half', v: { age: 40, full: 13, half: 13 } }, { label: 'Over 60', v: { age: 61, full: SD.full, half: 0 } }],
   },
+  gap27: {
+    // Campaign 2027 (2026-11-23): the same two-year gap at the 2026/27 rates and at the 2027/28 rates proposed by DWP.
+    title: 'Your sick pay gap at the 2027/28 rates', cta: 'Income protection: the full timeline', ctaPage: 'income-protection-insurance',
+    inputs: [money('pay', 'Your pay a month, before tax', SD.pay, 'The top line of your payslip. Not sure? Your yearly salary divided by 12'), money('need', 'What you spend a month', SD.need, 'Rent or mortgage, bills, food. Not sure? Use your take-home pay: it errs on the safe side'), { id: 'full', label: 'Weeks of full pay from your employer when off sick', def: SD.full, unit: 'weeks', max: 104, help: 'In your contract or staff handbook. Not sure? Enter 0: the legal minimum only, the safe side' }, { ...ageIn(DEFAULT_AGE), help: 'Under 25 the state benefit is lower at first' }],
+    run: (v) => {
+      const base = { monthlyPay: v.pay, monthlyNeed: v.need, fullWeeks: v.full, halfWeeks: 0, age: v.age, employee: true };
+      const a = E.sickGap({ ...base, year: '2026/27' }), b = E.sickGap({ ...base, year: '2027/28' });
+      return { head: [`Short of your outgoings over two years off sick, at the ${P.y2027.taxYear} rates`, m(b.shortfall)], sub: `Employee of ${formatNumber(v.age, 0)} on ${m(v.pay)} a month, ${m(v.need)} of outgoings, ${formatNumber(v.full, 0)} weeks of full company pay, then the state minimum.`,
+        rows: [[`Same case at the ${P.taxYear} rates`, m(a.shortfall)], ['State money received over the two years, 2027/28', m(b.income)], ['Difference made by the new rates', m(a.shortfall - b.shortfall)]],
+        note: `${P.y2027.taxYear} rates proposed by DWP on 11 November 2026, in force from April 2027 once Parliament approves the uprating order. Statutory Sick Pay ${m2(P.ssp.weekly)} then ${m2(P.y2027.ssp.weekly)} a week. Before tax.` }; },
+    exemple: (v) => `an employee of ${formatNumber(v.age, 0)} on ${m(v.pay)} a month before tax, with ${m(v.need)} a month of outgoings`,
+  },
   deferred: {
     title: 'Where company sick pay stops', cta: 'Full timeline with income protection', ctaPage: 'income-protection-insurance',
     inputs: [money('pay', 'Your pay a month, before tax', SD.pay, 'The top line of your payslip'), { id: 'full', label: 'Weeks of full company sick pay', def: 13, unit: 'weeks', max: 104, help: 'In your contract or staff handbook. Not sure? Enter 0' }, { id: 'half', label: 'Then weeks of half pay', def: 13, unit: 'weeks', max: 104 }, money('need', 'What you spend a month', SD.need, 'Rent or mortgage, bills, food. Not sure? Use your take-home pay'), money('sav', 'Savings set aside', 6000)],

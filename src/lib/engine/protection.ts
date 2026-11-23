@@ -104,15 +104,21 @@ export function mortgagePayment(loan: number, rate: number, years: number): numb
 
 /* ------------------------------------------------------------------ sick pay and ESA ---- */
 
+/** Benefit year of the rates: 2026/27 (in force) or 2027/28 (proposed by DWP, from April 2027). */
+export type RateYear = '2026/27' | '2027/28';
+const rates = (y?: RateYear) => (y === '2027/28' ? { ssp: { ...P.ssp, ...P.y2027.ssp }, esa: { ...P.esa, ...P.y2027.esa } } : P);
+
 /** Weekly Statutory Sick Pay from 6 April 2026: the lower of the flat rate and 80 % of average weekly earnings. */
-export function sspWeekly(weeklyEarnings: number): number {
-  return Math.max(0, Math.min(P.ssp.weekly, P.ssp.earningsShare * weeklyEarnings));
+export function sspWeekly(weeklyEarnings: number, year?: RateYear): number {
+  const S = rates(year).ssp;
+  return Math.max(0, Math.min(S.weekly, S.earningsShare * weeklyEarnings));
 }
 
 /** Weekly New Style ESA by phase: assessment rate, then the work-related activity or support group. */
-export function esaWeekly(age: number, phase: 'assessment' | 'wrag' | 'support', privatePensionWeekly = 0): number {
-  const base = phase === 'assessment' ? (age < 25 ? P.esa.assessmentUnder25 : P.esa.assessment25) : phase === 'wrag' ? P.esa.wrag : P.esa.support;
-  const cut = Math.max(0, privatePensionWeekly - P.esa.pensionDisregard) * P.esa.pensionTaper;
+export function esaWeekly(age: number, phase: 'assessment' | 'wrag' | 'support', privatePensionWeekly = 0, year?: RateYear): number {
+  const A = rates(year).esa;
+  const base = phase === 'assessment' ? (age < 25 ? A.assessmentUnder25 : A.assessment25) : phase === 'wrag' ? A.wrag : A.support;
+  const cut = Math.max(0, privatePensionWeekly - A.pensionDisregard) * A.pensionTaper;
   return Math.max(0, base - cut);
 }
 
@@ -129,6 +135,8 @@ export interface SickInput {
   /** Income protection: monthly benefit and deferred period in weeks (0 = none). */
   ipMonthly?: number;
   deferredWeeks?: number;
+  /** Benefit year of the rates (default 2026/27). */
+  year?: RateYear;
 }
 export interface Phase { label: string; fromWeek: number; toWeek: number; weekly: number; ip: number }
 
@@ -141,7 +149,7 @@ export interface Phase { label: string; fromWeek: number; toWeek: number; weekly
 export function sickTimeline(i: SickInput, horizonWeeks = 104): Phase[] {
   const W = P.weeksPerYear, M = P.monthsPerYear;
   const weeklyPay = (i.monthlyPay * M) / W;
-  const ssp = i.employee ? sspWeekly(weeklyPay) : 0;
+  const ssp = i.employee ? sspWeekly(weeklyPay, i.year) : 0;
   const cuts: Array<{ label: string; to: number; weekly: number }> = [];
   let w = 0;
   if (i.employee) {
@@ -152,11 +160,11 @@ export function sickTimeline(i: SickInput, horizonWeeks = 104): Phase[] {
   }
   const esaStart = w;
   const assessEnd = esaStart + P.esa.assessmentWeeks;
-  cuts.push({ label: 'New Style ESA, assessment rate', to: assessEnd, weekly: esaWeekly(i.age, 'assessment') });
-  if (i.support) cuts.push({ label: 'New Style ESA, support group', to: Math.max(horizonWeeks, assessEnd), weekly: esaWeekly(i.age, 'support') });
+  cuts.push({ label: 'New Style ESA, assessment rate', to: assessEnd, weekly: esaWeekly(i.age, 'assessment', 0, i.year) });
+  if (i.support) cuts.push({ label: 'New Style ESA, support group', to: Math.max(horizonWeeks, assessEnd), weekly: esaWeekly(i.age, 'support', 0, i.year) });
   else {
     const wragEnd = esaStart + Math.round(P.esa.wragDays / 7);
-    cuts.push({ label: 'New Style ESA, work-related activity group', to: wragEnd, weekly: esaWeekly(i.age, 'wrag') });
+    cuts.push({ label: 'New Style ESA, work-related activity group', to: wragEnd, weekly: esaWeekly(i.age, 'wrag', 0, i.year) });
     cuts.push({ label: 'After New Style ESA ends', to: Math.max(horizonWeeks, wragEnd), weekly: 0 });
   }
   const ipFrom = i.ipMonthly && i.ipMonthly > 0 ? Math.max(0, i.deferredWeeks ?? 0) : Infinity;

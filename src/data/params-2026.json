@@ -64,7 +64,23 @@
   },
   "weeksPerYear": 52,
   "monthsPerYear": 12,
+  "y2027": {
+    "_about": "Rates for 2027/28 proposed by DWP on 11 November 2026 (written ministerial statement of 28 October 2026), in force from April 2027 once the uprating order is approved. esa.support is the sum of the 25-or-over rate and the support component, as for 2026/27.",
+    "taxYear": "2027/28",
+    "taxYearLong": "6 April 2027 to 5 April 2028",
+    "published": "2026-11-11",
+    "ssp": { "weekly": 127.55 },
+    "esa": { "assessmentUnder25": 78.3, "assessment25": 98.9, "wrag": 98.9, "support": 151, "supportComponent": 52.1, "permittedWeeklyEarnings": 211.5 },
+    "uc": { "single25": 443.21, "singleUnder25": 353.87, "couple25": 695.71, "lcwra": 217.26 },
+    "bsp": { "higherLump": 3500, "higherMonthly": 350, "standardLump": 2500, "standardMonthly": 100 }
+  },
   "sources": {
+    "gov_rates_2027": {
+      "url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+      "label": {
+        "en": "DWP, Proposed benefit and pension rates 2027 to 2028 (GOV.UK, 11 November 2026)"
+      }
+    },
     "gov_rates": {
       "url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027/proposed-benefit-and-pension-rates-2026-to-2027",
       "label": {
