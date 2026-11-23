@@ -83,6 +83,7 @@ const faqs = [
   { q: 'What are the chances my term life insurance actually pays out?', a: `At today’s death rates, a man of 40 who takes a 25-year policy has a ${pc(E.payoutChance(40, 25, 'm'))} chance of dying within the term, and a woman of the same age ${pc(E.payoutChance(40, 25, 'f'))}, on the official UK death statistics (the ONS, Office for National Statistics, life tables for 2022 to 2024). Insured people tend to be healthier than the population as a whole, so the real figure for policyholders is likely lower.` },
   { q: 'Why does this site not show life insurance prices?', a: 'Because no price source exists that a website may republish: insurer and broker quotes are their own data, the industry claims figures are not licensed for reuse here, and the averages some sites print come with no method. A price that cannot be traced is not shown. What can be shown without a form is the size of the gap and the odds of a claim, from public data.' },
   { q: 'Is life insurance worth it if my employer gives four times salary?', a: 'Death in service pays only while you work for that employer and stops the day you leave, retire or are made redundant. Enter it in the calculator as cover you already have: if it covers the gap, a personal policy adds nothing today, but it is worth checking again at each change of job.' },
+  { q: 'What will the state pay in 2027/28 if I am off sick or my partner dies?', a: `The DWP has proposed the 2027/28 rates: Statutory Sick Pay of ${m2(P.y2027.ssp.weekly)} a week and New Style ESA of ${m2(P.y2027.esa.assessment25)} a week from age 25, from April 2027, while Bereavement Support Payment stays at ${m(P.y2027.bsp.higherLump)} plus ${m(P.y2027.bsp.higherMonthly)} a month at the higher rate. They become final with the uprating order laid before Parliament early in 2027; the calculators switch to them in April 2027.` },
   { q: 'Do I have to give my phone number to use the calculator?', a: 'No. There is no form, no account and no callback. Everything runs in your browser and nothing you type is sent anywhere: the address bar only changes if you copy a link to share your own figures. The site has nothing to sell you and passes no details to insurers or brokers.' },
 ];
 const jsonLd = [webApplicationSchema({ name: 'Life cover calculator', description: 'Life cover needed after Bereavement Support Payment, death in service and savings, with the chance a policy pays out.', path: route('home', lang), lang }), websiteSchema(lang), organizationSchema(lang), faqSchema(faqs, lang)];
@@ -138,6 +139,15 @@ const exampleText = `A life insurance calculator should start from what your fam
       <p>Take an employee on {m(SDf.pay)} a month who spends {m(SDf.need)} a month. Over two years off sick, about <strong>{about(sick.income)}</strong> comes in.</p>
       <p>Counting only the weeks when that falls below {m(SDf.need)} a month, the household ends up about <strong>{about(sick.shortfall)}</strong> short.</p>
       <p><Fragment set:html={h.a('income-protection-insurance', 'Income protection: how much')} /> works this out week by week, with your own pay and your employer’s scheme.</p>
+    </div>
+  </section>
+
+  <section class="not-prose my-10" aria-labelledby="y27-title">
+    <h2 id="y27-title" class="text-2xl font-bold text-navy-900">The state minimums in 2027/28</h2>
+    <div class="mt-3 space-y-2 text-navy-800">
+      <p>The DWP published the <Fragment set:html={h.src('gov_rates_2027', 'proposed rates for 2027/28')} /> on {h.date(P.y2027.published)}: SSP rises to {m2(P.y2027.ssp.weekly)} a week and New Style ESA to {m2(P.y2027.esa.assessment25)} a week from age 25, from April 2027.</p>
+      <p>Bereavement Support Payment does not change: {m(P.y2027.bsp.higherLump)} then {m(P.y2027.bsp.higherMonthly)} a month at the higher rate.</p>
+      <p>These rates are still proposals. They become law with the uprating order that the government lays before Parliament early in 2027, and apply from April 2027. The calculators keep the {P.taxYear} rates until then and switch to 2027/28 at the start of the new tax year; <Fragment set:html={h.a('income-protection-2027-28', 'income protection 2027/28')} /> already works the gap out at the new rates.</p>
     </div>
   </section>
 
