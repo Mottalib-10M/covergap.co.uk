@@ -142,6 +142,8 @@ main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) :is(h1,p,li,span,small,
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; }
 /* Fil d'Ariane posé sur le haut du bandeau sombre : en blanc, sinon « Home » est noir sur noir */
 #main-content:has(:is(header,div:not(.mx-auto):not(.prose)) > h1) nav[aria-label] :is(a,span) { color:#fff !important; }
+/* Sans simulateur dans le prolongement du bandeau (à propos, méthode…), le texte qui suit était collé à son bas */
+main :is(header,div:not(.mx-auto):not(.prose)):has(> h1):not(:has(~ :is([data-outil], astro-island:has([data-outil])))) + * { margin-top:1.5rem; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.6) !important; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) { background:#012169 !important; border-image:linear-gradient(#012169 0 0) fill 0 / 0 / 0 100vmax 8rem; border-style:solid !important; border-width:0 !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:.4rem; padding-bottom:.4rem; border-color:rgba(255,255,255,.35) !important; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) :is(p,h2,h3,span,strong,a,li,small,label,summary,dt,dd,b,em) { color:#fff !important; }
