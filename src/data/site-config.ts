@@ -19,7 +19,7 @@ export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publis
  *  declare ici sans page qui le couvre est une declaration fausse. */
 export const KNOWS_ABOUT: Record<string, string[]> = {"en": ["Life cover needs after Bereavement Support Payment and death in service", "Statutory Sick Pay from 6 April 2026", "New Style Employment and Support Allowance", "Income protection deferred periods", "Chance of a term life policy paying out, from ONS life tables", "Over 50s life insurance break-even", "Life insurance written in trust and inheritance tax", "FCA-regulated funeral plans and the Funeral Expenses Payment", "Key person insurance tax treatment"]};
 export const CONTACT_EMAIL = "contact@covergap.co.uk";
-export const THEME_COLOR = '#1F5F5B';
+export const THEME_COLOR = '#012169';
 export const LOGO_SYMBOL = 'CG';
 export const BING_VERIFY_CODE = '';
 export const GOOGLE_VERIFY_CODE = '';
