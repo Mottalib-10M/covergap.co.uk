@@ -27,7 +27,7 @@ export default definePage({
   ],
   body: (h) => {
     const years = [0, 5, 10, 15, 19];
-    const rows = years.map((t) => [`Year ${t + 1}`, h.m(h.E.fibTotal(MONTHLY, TERM, t)), `${TERM - t} years`]);
+    const rows = years.map((t) => [`Year ${t + 1}`, h.m(h.E.fibTotal(MONTHLY, TERM, t)), `${TERM - t} ${TERM - t === 1 ? "year" : "years"}`]);
     const lumpTotal = h.E.fibTotal(MONTHLY, TERM, 0);
     const p = h.odds(36, TERM, 'm');
     const bsp = h.E.bsp('married', true);

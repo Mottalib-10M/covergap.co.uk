@@ -7,8 +7,8 @@ const h = helpers(true);
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources, tests, corrections`} description="Which GOV.UK, legislation and ONS pages Cover Gap uses, why it prints no insurance prices, how the engine is tested and how an error in a rate or a sum is corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial and corrections policy</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial and corrections policy</h1>
     <p>People read these pages when they are deciding whether to spend money every month for years on cover they hope never to use, or when illness or a death has already happened. A wrong sick pay rate or an invented average premium can push them into a bad decision. So every rate on the site is tied to the GOV.UK page it comes from, every probability to the ONS table, and every figure is computed, never typed.</p>
     <h2>Who is responsible</h2><p>{AUTHOR_NAME}, reachable at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>The sources we use</h2>

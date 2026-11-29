@@ -14,7 +14,7 @@ const q40 = E.qx(40, 'm');
 const p25 = E.payoutChance(40, 25, 'm');
 ---
 <PageLayout title="Cover Gap Method 2026/27: State Rates, ONS Tables and Limits" description="How Cover Gap works out cover needs, sick pay timelines and payout odds: DWP rates for 2026/27, ONS life tables 2022 to 2024, the tests and what is left out." lang={lang} jsonLd={[articleSchema({ title: 'How the figures are worked out', description: 'Method of Cover Gap', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">How the Cover Gap figures are worked out</h1></header>
+  <header slot="bandeau" class="mb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">How the Cover Gap figures are worked out</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every Cover Gap calculator calls one engine of pure functions, fed by two files: the parameter file of state rates and tax thresholds, and the ONS life tables. No amount is typed into a page. The parameter file was last checked against its sources on {displayDate(P.retrieved_at, 'en-GB')}; the life tables are the 2022-2024 edition, published by the ONS on {displayDate('2025-12-10', 'en-GB')}. Updates are made by hand when the DWP publishes new rates and when the ONS publishes a new edition; nothing is fetched automatically.</p>
     <h2>1. Life cover needed</h2>

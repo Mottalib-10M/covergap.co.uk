@@ -93,6 +93,7 @@ const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group 
 const exampleText = `A life insurance calculator should start from what your family would actually have to pay, not from a multiple of your salary. This one adds the mortgage still owed, other debts, a funeral, the income the family would lose for the years it matters, and any lump sums for the children. It then takes off what would already arrive: Bereavement Support Payment, the state payment to a husband, wife or civil partner (up to ${m(higher.total)} for a parent), life cover from your job, policies you already hold and savings the family could use. What is left is the cover to buy, and its length is the number of years someone depends on your income. Each line of the result shows one of these amounts, so the sum can be checked by hand. Nothing you type leaves your browser, and no insurer or broker sees it.`;
 ---
 <PageLayout title="Life Insurance Calculator UK 2026/27: Cover After State Help" description="Life insurance calculator for 2026/27: the cover your family needs after Bereavement Support Payment and death in service, and the chance a policy pays out." lang={lang} jsonLd={jsonLd} faqs={faqs} faqOuverte={0}>
+  <Fragment slot="bandeau">
   <header class="mb-3">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">How much life insurance you need, once the state has paid its share</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">This life insurance calculator adds up what your family would need, then takes off what the state, your job and your savings would already pay: what is left is the cover to buy. No quote form, no prices, no phone call.</p>
@@ -104,6 +105,7 @@ const exampleText = `A life insurance calculator should start from what your fam
       {loads.map((s) => <li><a href={s.href} class="inline-flex min-h-11 items-center rounded-full border border-accent-600 bg-white px-3 py-1 font-medium text-accent-800 no-underline hover:bg-accent-50">{s.label}</a></li>)}
     </ul>
   </nav>
+  </Fragment>
   <div id="calculator" data-outil class="mb-4 scroll-mt-20"><Tool tool={{ kind: 'need' }} primary={true} /></div>
   <nav data-chrome aria-label="Other cases" class="mb-4 text-sm">
     <p class="font-semibold text-navy-900">Not your case? Go straight to:</p>
@@ -185,7 +187,7 @@ const exampleText = `A life insurance calculator should start from what your fam
 
   <section class="mt-10" aria-labelledby="guides-title">
     <details>
-      <summary class="cursor-pointer"><h2 id="guides-title" class="inline text-2xl font-bold text-navy-900">Every calculator on the site</h2> <span class="text-sm text-navy-600">· {PAGES.length} calculators, by subject</span></summary>
+      <summary class="cursor-pointer list-outside"><h2 id="guides-title" class="inline text-2xl font-bold text-navy-900">Every calculator on the site</h2> <span class="text-sm text-navy-600">· {PAGES.length} calculators, by subject</span></summary>
       <div class="mt-4 space-y-6">
         {groups.map(({ g, pages }) => (
           <div class="grid gap-2 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-6">

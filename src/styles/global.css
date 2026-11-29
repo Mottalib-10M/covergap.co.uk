@@ -134,27 +134,31 @@ header nav[aria-label] { background:#012169 !important; border-bottom:5px solid 
 header nav[aria-label] :is(a,span,button,summary,svg):not(#mobile-menu *):not(.nav-dropdown-panel *) { color:#fff !important; }
 header nav[aria-label] a[class*="border"]:not(#mobile-menu *):not(.nav-dropdown-panel *) { border-color:rgba(255,255,255,.8) !important; background:transparent !important; }
 header nav[aria-label] img { background:#fff; border-radius:8px; padding:2px; }
+/* Bouton du menu survolé ou ouvert : voile clair sous le texte blanc (le hover:bg-navy-50 d'origine donnait blanc sur blanc) */
+header nav[aria-label] :is(.nav-dropdown-trigger, a):not(#mobile-menu *):not(.nav-dropdown-panel *):is(:hover,:focus-visible,[aria-expanded="true"]) { background:rgba(255,255,255,.14) !important; }
 header nav[aria-label] .nav-dropdown-panel, header nav[aria-label] #mobile-menu { background:#fff !important; }
 header nav[aria-label] :is(.nav-dropdown-panel, #mobile-menu) :is(a,span,button,p,li,summary) { color:#0F172A !important; }
-/* Bandeau héros pleine largeur : H1 et chapeau en blanc */
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) { background:#012169 !important; border-image:linear-gradient(#012169 0 0) fill 0 / 0 / 4rem 100vmax 0; margin-bottom:0 !important; padding-top:.25rem !important; padding-bottom:.5rem !important; border-style:solid !important; border-width:0 !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) :is(h1,p,li,span,small,strong,em,time,label,a,dt,dd,b,i) { color:#fff !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; }
-/* Fil d'Ariane posé sur le haut du bandeau sombre : en blanc, sinon « Home » est noir sur noir */
-#main-content:has(:is(header,div:not(.mx-auto):not(.prose)) > h1) nav[aria-label] :is(a,span) { color:#fff !important; }
-/* Sans simulateur dans le prolongement du bandeau (à propos, méthode…), le texte qui suit était collé à son bas */
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1):not(:has(~ :is([data-outil], astro-island:has([data-outil])))) + * { margin-top:1.5rem; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.6) !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) { background:#012169 !important; border-image:linear-gradient(#012169 0 0) fill 0 / 0 / 0 100vmax 8rem; border-style:solid !important; border-width:0 !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:.4rem; padding-bottom:.4rem; border-color:rgba(255,255,255,.35) !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) :is(p,h2,h3,span,strong,a,li,small,label,summary,dt,dd,b,em) { color:#fff !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) :is(li,a,div,dd,dt)[class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.55) !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil])))[class*="bg-"] { background:#012169 !important; }
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1):has(~ :is([data-outil], astro-island:has([data-outil]))) { border-image-outset:4rem 100vmax 8rem; }
+/* Bandeau unique (recette du 2026-11-28, appliquée le 2026-11-29) : un seul conteneur peint [data-bandeau] porte fil d'Ariane, titre, chapeau
+   et exemples, sur toutes les pages ; il descend de 8rem derrière le haut du simulateur qui le suit (border-image, sans ombre).
+   Avant : le fil d'Ariane, blanc, restait sur un ruban blanc au-dessus du bandeau. */
+main [data-bandeau] { background:#012169; padding-bottom:.75rem; }
+main [data-bandeau] :is(h1,p,li,span,small,strong,em,time,label,a,dt,dd,b,i) { color:#fff !important; }
+main [data-bandeau] a { text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; }
+main [data-bandeau] nav[aria-label] ol a { text-decoration-color:rgba(255,255,255,.6); text-decoration-thickness:1px; text-underline-offset:3px; }
+main [data-bandeau] header { margin-bottom:0 !important; padding-top:.25rem; }
+main [data-bandeau] header ~ nav { padding-top:.3rem; }
+main [data-bandeau] [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.6) !important; }
+main:has(> [data-bandeau] + div > [data-outil]:first-child, > [data-bandeau] + div > article > [data-outil]:first-child) > [data-bandeau] { border-image-source:linear-gradient(#012169 0 0); border-image-slice:0 fill; border-image-width:0; border-image-outset:0 0 8rem; }
+/* simulateur juste sous le bandeau : pas de marge en plus (premier champ dans le premier écran) */
+main:has(> [data-bandeau] + div > [data-outil]:first-child, > [data-bandeau] + div > article > [data-outil]:first-child) > [data-bandeau] { padding-bottom:0; }
+main:has(> [data-bandeau] + div > [data-outil]:first-child, > [data-bandeau] + div > article > [data-outil]:first-child) > [data-bandeau] + div { padding-top:.25rem; }
+/* Sans simulateur dans le prolongement du bandeau (à propos, méthode…), le texte qui suit n'y est pas collé */
+main:not(:has(> [data-bandeau] + div > [data-outil]:first-child, > [data-bandeau] + div > article > [data-outil]:first-child)) > [data-bandeau] + div { padding-top:1.75rem; }
 /* Le simulateur : carte blanche à bord haut épais de la 2e couleur ; le bandeau descend de 8rem derrière son haut (border-image, sans ombre) */
 main [data-outil] { background:#fff !important; border:0 !important; border-top:6px solid #C8102E !important; border-radius:14px !important; padding:.7rem 1.1rem 1.1rem !important; box-shadow:none !important; position:relative; margin-top:0 !important; margin-bottom:3.5rem !important; }
 main [data-outil] [data-outil] { border-top:0 !important; box-shadow:none !important; clip-path:none; padding:0 !important; margin:0 !important; }
 body div:is([role="group"],[role="radiogroup"],.grid) > button:is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"]), body button[aria-pressed="true"] { background:#012169 !important; color:#fff !important; transition:none !important; }
-main :is(.text-navy-500,.text-navy-400,.text-slate-500,.text-gray-500):not(:is(header,div):has(> h1) *) { color:#475569 !important; }
+main :is(.text-navy-500,.text-navy-400,.text-slate-500,.text-gray-500):not(:is(header,div):has(> h1) *):not([data-bandeau] *) { color:#475569 !important; }
 /* Chiffres-résultats grands, dans l'accent, sur fond teinté */
 main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]) { font-size:2.1rem !important; line-height:1.15 !important; color:#C8102E !important; background:#EBEDF3; border-radius:8px; padding:.05em .3em; }
 main [data-outil] :is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not(button):not(label) { color:#C8102E !important; }
@@ -165,7 +169,7 @@ main h3:not([data-outil] h3) { color:#012169; }
 /* Boutons pleins, liens soulignés de couleur */
 main button[type="submit"], main :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"]), main :is(a,button)[class*="bg-brand"], main :is(a,button)[class*="bg-primary"] { background:#C8102E !important; color:#FFFFFF !important; border-color:#C8102E !important; border-radius:10px !important; font-weight:700; }
 main button[type="submit"]:hover, main :is(a,button):is([class~="bg-accent-600"],[class~="bg-accent-700"]):hover { background:#AA0E27 !important; }
-main :is(.prose a, p > a, li > a):not([class*="bg-"]):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) *) { color:#012169 !important; text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:3px; }
+main :is(.prose a, p > a, li > a):not([class*="bg-"]):not([data-bandeau] *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) *) { color:#012169 !important; text-decoration:underline; text-decoration-color:#C8102E; text-decoration-thickness:2px; text-underline-offset:3px; }
 /* Encadrés et tableaux */
 main .bg-accent-50 { background:#EBEDF3 !important; border-left:6px solid #C8102E; }
 main table thead th { color:#012169 !important; border-bottom-color:transparent !important; box-shadow:inset 0 -3px 0 #C8102E; background:#EBEDF3 !important; }
@@ -182,5 +186,3 @@ main button.fixed { background:#EBEDF3 !important; color:#0F172A !important; bor
 
 /* Mobile : la carte du simulateur et les exemples se resserrent pour que le premier champ tienne dans le premier écran. */
 @media (max-width: 640px) { main [data-outil] { padding:.3rem .35rem .9rem !important; } main nav[data-depart] { margin-bottom:.4rem !important; } }
-/* Le minifieur fusionne border-style/width/color en « border » !important, qui remet border-image à none : le bandeau ne passait plus derrière les exemples. Longhands !important, déclarés après. */
-main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) { border-image-source:linear-gradient(#012169 0 0) !important; border-image-slice:0 fill !important; border-image-width:0 !important; border-image-outset:0 100vmax 8rem !important; }

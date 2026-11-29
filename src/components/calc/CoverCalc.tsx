@@ -138,7 +138,7 @@ export default function CoverCalc(p: Props) {
     <div data-chrome className="rechner border border-navy-300 bg-white p-4 sm:p-5">
       <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,26rem)]">
         <form ref={formRef} className="grid content-start gap-4" onSubmit={(e) => e.preventDefault()}>
-          <p data-annonce className="text-sm text-navy-800 lg:hidden"><strong className="tabular-nums text-base text-navy-900">{m(r.need)}</strong> of life cover over {term} years{exemple ? ' for the example: change the figures below to see yours' : ''}. Details under the fields ↓</p>
+          <p data-annonce className="text-sm text-navy-800 lg:hidden"><strong className="tabular-nums text-base text-navy-900">{m(r.need)}</strong> of life cover over {term} {term === 1 ? "year" : "years"}{exemple ? ' for the example: change the figures below to see yours' : ''}. Details under the fields ↓</p>
           {exemple && <p data-consigne-exemple className="text-sm font-semibold text-navy-900 max-lg:hidden">Start by changing these to match you: the figures below are an example.</p>}
           <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
             <SelectField id={id('partner')} label="Partner" value={partner} onChange={t('partner', (v: string) => setPartner(v as Partner))} options={PARTNER} />
@@ -179,11 +179,11 @@ export default function CoverCalc(p: Props) {
           <MentionExemple lang="en" touched={touched} quoi={quoi} />
           <p className="text-sm font-medium text-navy-700">Life cover still needed</p>
           <p className="tabular-nums mt-1 text-4xl font-bold text-navy-900">{m(r.need)}</p>
-          <p data-suppose className="mt-1 text-sm text-navy-800">Cover lasting {term} years, from the amounts listed below.</p>
+          <p data-suppose className="mt-1 text-sm text-navy-800">Cover lasting {term} {term === 1 ? "year" : "years"}, from the amounts listed below.</p>
           <p className="mt-1 text-sm text-navy-800">Over {article(term)} {term}-year term, such a policy pays out for <strong className="tabular-nums">{inWords(odds)}</strong> of your age and sex ({pc(odds)}, today’s death rates). For the others it ends without a claim, which is why term cover costs little at this age.</p>
           <table className="ledger mt-3 w-full text-sm"><tbody>
             {row('Mortgage, other debts and funeral', m(mortgage + debts + funeral))}
-            {row(`Lost income: ${m(income)} × ${years} years`, m(r.incomeNeed))}
+            {row(`Lost income: ${m(income)} × ${years} ${years === 1 ? "year" : "years"}`, m(r.incomeNeed))}
             {row('Lump sums for the children', m(extra))}
             {row('Total the family would need', m(r.gross), true)}
             {row(bspLabel, r.state > 0 ? `− ${m(r.state)}` : 'not due')}
@@ -206,7 +206,7 @@ export default function CoverCalc(p: Props) {
       <div data-ensuite className="mt-4 border-t border-navy-200 pt-3 text-sm text-navy-800">
         <p className="font-semibold text-navy-900">What to do with this figure</p>
         <ol className="mt-1 list-decimal space-y-1 pl-5">
-          <li>Note the amount and the length: <strong className="tabular-nums">{m(r.need)}</strong> over <strong className="tabular-nums">{term} years</strong>.</li>
+          <li>Note the amount and the length: <strong className="tabular-nums">{m(r.need)}</strong> over <strong className="tabular-nums">{term} {term === 1 ? "year" : "years"}</strong>.</li>
           <li>Ask an insurer, or an adviser approved by the Financial Conduct Authority (the UK regulator, which lists them on its FCA register), for a quote for that amount. Level cover keeps the same payout all along; decreasing cover falls with a repayment mortgage and costs less. No one here will call you.</li>
           <li>Ask for the policy to be written in trust, on a form the insurer provides, so the money goes straight to your family without waiting for probate (the legal process of settling the estate). <a href={`${base}/en/life-insurance-in-trust/`} className="text-accent-700 underline underline-offset-2">Why a trust matters</a></li>
         </ol>
