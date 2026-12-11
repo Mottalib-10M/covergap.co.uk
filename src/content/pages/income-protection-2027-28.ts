@@ -13,6 +13,7 @@ export default definePage({
   related: ['income-protection-insurance', 'statutory-sick-pay-income-protection', 'income-protection-deferred-period', 'self-employed-income-protection'],
   sources: ['gov_rates_2027', 'gov_rates', 'gov_ssp', 'gov_esa'],
   slug: 'income-protection-2027-28',
+  published: '2026-11-23',
   nav: 'Sick pay gap in 2027/28',
   card: 'The state money while you cannot work from April 2027: Statutory Sick Pay, New Style ESA and Universal Credit at the new rates, and the gap left.',
   title: 'Income Protection 2027/28: Sick Pay Gap at the New Rates',

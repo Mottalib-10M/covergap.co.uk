@@ -71,10 +71,10 @@ describe('a chance in words agrees with its percentage', () => {
       expect(inWords(p)).toBe(`about ${pct(p).replace('%', '')} people in 100`);
     }
   });
-  it('the term calculator never shows “1 in 9” next to “12%”', () => {
+  it('the term calculator never shows “1 in 9” next to its percentage (11% on ONS 2023-2025, 12% on 2022-2024)', () => {
     const out = run('term', { age: 40, term: 25, sex: 0 });
-    expect(out.head[1]).toBe('12%');
-    expect(out.note).toContain('about 12 people in 100');
+    expect(out.head[1]).toBe('11%');
+    expect(out.note).toContain('about 11 people in 100');
   });
 });
 

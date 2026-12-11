@@ -17,7 +17,7 @@ export default definePage({
   resume: (h) => {
     const m = h.E.lifeExpectancy(62, 'm'), f = h.E.lifeExpectancy(62, 'f');
     const m80 = h.E.survival(62, 18, 'm'), f80 = h.E.survival(62, 18, 'f');
-    return `At 60 and over, the length of cover matters more than at any other age, because the chance of a claim rises quickly with each year of the term. On the ONS National life tables for 2022 to 2024, a man of 62 in the United Kingdom lives on average another ${h.num1(m)} years and a woman another ${h.num1(f)}. ${h.pc(m80)} of men and ${h.pc(f80)} of women of 62 reach 80. So a term policy from 62 to 80 pays out for about ${h.pc(1 - m80)} of men, much more often than a term taken out at 40, and insurers price it that way. Three types of cover are sold at this age. Term cover is still the cheapest for a debt or a partner’s income that has an end. Whole of life cover pays whenever death happens. An over 50s plan pays a small fixed sum with no health questions. The calculator gives the odds for your age, sex and nation.`;
+    return `At 60 and over, the length of cover matters more than at any other age, because the chance of a claim rises quickly with each year of the term. On the ONS National life tables for 2023 to 2025, a man of 62 in the United Kingdom lives on average another ${h.num1(m)} years and a woman another ${h.num1(f)}. ${h.pc(m80)} of men and ${h.pc(f80)} of women of 62 reach 80. So a term policy from 62 to 80 pays out for about ${h.pc(1 - m80)} of men, much more often than a term taken out at 40, and insurers price it that way. Three types of cover are sold at this age. Term cover is still the cheapest for a debt or a partner’s income that has an end. Whole of life cover pays whenever death happens. An over 50s plan pays a small fixed sum with no health questions. The calculator gives the odds for your age, sex and nation.`;
   },
   faqs: (h) => [
     { q: 'Can I get life insurance at 65 or 70?', a: 'Yes. Term and whole of life cover are offered to people well into their seventies, usually with health questions, and over 50s plans accept applicants without them, up to an upper age each plan sets. The latest age at which a term may end is also set by each insurer. The older you start, the shorter and dearer the term tends to be.' },
@@ -33,10 +33,10 @@ export default definePage({
     return `
 <h2>Life expectancy from 60 to 80</h2>
 <p>Years left on average at each age, and the chance of reaching 85, from the ${h.src('ons_nlt', 'ONS National life tables')}. These are period figures: they assume today’s death rates stay as they are.</p>
-${h.table(['Age', 'Years left, man', 'Years left, woman', 'Reaches 85, man', 'Reaches 85, woman'], rows, 'United Kingdom, ONS 2022-2024.', ['r', 'r', 'r', 'r', 'r'])}
+${h.table(['Age', 'Years left, man', 'Years left, woman', 'Reaches 85, man', 'Reaches 85, woman'], rows, 'United Kingdom, ONS 2023-2025.', ['r', 'r', 'r', 'r', 'r'])}
 
 <h2>How often a term from 65 pays</h2>
-${h.table(['Term from 65', 'Man', 'Woman'], rows3, 'Chance of death within the term, United Kingdom, ONS 2022-2024.', ['l', 'r', 'r'])}
+${h.table(['Term from 65', 'Man', 'Woman'], rows3, 'Chance of death within the term, United Kingdom, ONS 2023-2025.', ['l', 'r', 'r'])}
 <p>A term policy from 65 pays out far more often than the same term from 40, which is why the premium is higher and why a short term is the usual choice. If the need is a debt with an end date, a short term matches it. If the need exists whenever death comes, such as a funeral or a tax bill, a ${h.a('whole-of-life-insurance', 'whole of life policy')} or an ${h.a('over-50s-life-insurance', 'over 50s plan')} fits better.</p>
 
 <h2>Choosing life insurance over 60: matching the term to the need</h2>

@@ -10,10 +10,12 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-07';
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Première mise en ligne (premier commit) : datePublished des pages sans date propre (MASTERFACTORY IV.8.2). */
+export const SITE_PUBLISHED = '2026-11-09';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of UK protection calculators built on state benefit rates and official UK death statistics"};
-export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes Cover Gap, a set of calculators that set life cover, income protection and funeral plans against what the state already pays in 2026/27: Statutory Sick Pay after the April 2026 reform, New Style ESA, Bereavement Support Payment and the Funeral Expenses Payment, read on GOV.UK. The chance that a term policy pays out comes from the ONS national life tables for 2022 to 2024. The site shows no insurance prices, asks for no contact details and is paid by no insurer or broker."};
+export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes Cover Gap, a set of calculators that set life cover, income protection and funeral plans against what the state already pays in 2026/27: Statutory Sick Pay after the April 2026 reform, New Style ESA, Bereavement Support Payment and the Funeral Expenses Payment, read on GOV.UK. The chance that a term policy pays out comes from the ONS national life tables for 2023 to 2025. The site shows no insurance prices, asks for no contact details and is paid by no insurer or broker."};
 /** Sujets sur lesquels l'editeur est competent (schema.org knowsAbout). Ce sont les
  *  themes reellement traites par le site, pas une liste de mots-cles : un sujet
  *  declare ici sans page qui le couvre est une declaration fausse. */

@@ -1,7 +1,7 @@
 /**
  * Main tool: life cover still needed once Bereavement Support Payment, death in service, savings and any
  * existing policy are counted, and the chance that a term policy of that length pays out (ONS national
- * life tables 2022-2024). All arithmetic is `lib/engine/protection.ts`. No price is shown: none exists.
+ * life tables 2023-2025). All arithmetic is `lib/engine/protection.ts`. No price is shown: none exists.
  * Hydration (RECETTE §17.5): first render = props defaults; link parameters applied in an effect.
  * Naive testers, 2026-11-08 (trame): until the reader changes a field (or opens a shared link) the result
  * carries "Example, not your result yet"; the folded fields show their current values in the fold's title.
@@ -214,4 +214,4 @@ export default function CoverCalc(p: Props) {
     </div>
   );
 }
-const LT_PERIOD = '2022-2024';
+const LT_PERIOD = '2023-2025';

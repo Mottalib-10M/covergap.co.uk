@@ -35,11 +35,11 @@ export default definePage({
     return `
 <h2>When the premiums reach the sum, at different starting ages</h2>
 <p>The table keeps ${h.m(PREM)} a month and ${h.m(SUM)} of cover and changes the starting age. Real premiums rise with age, so use the quote you have; the point here is the shape. The median age is the age by which half of people now that age have died, on the ${h.src('ons_nlt', 'ONS tables')}.</p>
-${h.table(['Starting age', 'Premiums reach the sum at', 'Man alive then', 'Woman alive then', 'Median age at death, man', 'Median age at death, woman'], rows, `Premium ${h.m(PREM)} a month for life, sum ${h.m(SUM)}. ONS 2022-2024, United Kingdom.`, ['r', 'r', 'r', 'r', 'r', 'r'])}
+${h.table(['Starting age', 'Premiums reach the sum at', 'Man alive then', 'Woman alive then', 'Median age at death, man', 'Median age at death, woman'], rows, `Premium ${h.m(PREM)} a month for life, sum ${h.m(SUM)}. ONS 2023-2025, United Kingdom.`, ['r', 'r', 'r', 'r', 'r', 'r'])}
 
 <h2>Against term cover from the same age</h2>
 <p>For comparison, the chance that a term policy taken out at ${AGE} pays out at all. The rest of the time the term ends with nothing paid, which is what makes it cheaper.</p>
-${h.table(['Term from age ' + AGE, 'Man', 'Woman'], rows2, 'Chance of death within the term, ONS 2022-2024.', ['l', 'r', 'r'])}
+${h.table(['Term from age ' + AGE, 'Man', 'Woman'], rows2, 'Chance of death within the term, ONS 2023-2025.', ['l', 'r', 'r'])}
 
 <h2>What to check in a whole of life insurance policy</h2>
 <p>Whether the premium is guaranteed or reviewable (the insurer can raise it), and when the first review falls; whether premiums stop at an age; whether the sum is fixed, rises with an index, or is linked to investments, which some older policies are. If the only aim is a modest sum for a funeral, the ${h.a('over-50s-life-insurance', 'over 50s plans page')} compares smaller fixed sums with no medical questions.</p>

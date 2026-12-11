@@ -31,5 +31,7 @@ export interface PageDef {
   faqs: (h: Helpers) => FAQ[];
   /** HTML. A second tool can be placed inside with `<!--tool:mini:spec-->` or `<!--tool:mini:spec|{"age":40}-->`. */
   body: (h: Helpers) => string;
+  /** First publication of this page (schema.org datePublished); default: SITE_PUBLISHED. */
+  published?: string;
 }
 export const definePage = (g: PageDef): PageDef => g;

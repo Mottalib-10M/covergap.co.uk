@@ -31,7 +31,7 @@ const pt = (v: number) => (v === 1 ? 'cohabiting' : v === 2 ? 'none' : 'married'
 const money = (id: string, label: string, def: number, help?: string) => ({ id, label, def, unit: '£', max: 50_000_000, help });
 const ageIn = (def: number, label = 'Your age today') => ({ id: 'age', label, def, unit: 'years', max: 90 });
 const who = (v: Record<string, number>) => `${v.sex === 1 ? 'A woman' : 'A man'} of ${formatNumber(v.age, 0)}`;
-const STATS = 'official UK death statistics (ONS, the Office for National Statistics, 2022-2024)';
+const STATS = 'official UK death statistics (ONS, the Office for National Statistics, 2023-2025)';
 const W = P.weeksPerYear, M = P.monthsPerYear;
 
 const SPECS: Record<string, MiniSpec> = {

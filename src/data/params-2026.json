@@ -69,6 +69,7 @@
     "taxYear": "2027/28",
     "taxYearLong": "6 April 2027 to 5 April 2028",
     "published": "2026-11-11",
+    "retrieved_at": "2026-12-11",
     "ssp": { "weekly": 127.55 },
     "esa": { "assessmentUnder25": 78.3, "assessment25": 98.9, "wrag": 98.9, "support": 151, "supportComponent": 52.1, "permittedWeeklyEarnings": 211.5 },
     "uc": { "single25": 443.21, "singleUnder25": 353.87, "couple25": 695.71, "lcwra": 217.26 },
@@ -174,7 +175,7 @@
     "ons_nlt": {
       "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/nationallifetablesunitedkingdomreferencetables",
       "label": {
-        "en": "ONS, National life tables: UK, 2022 to 2024"
+        "en": "ONS, National life tables: UK, 2023 to 2025"
       }
     },
     "ons_nlt_nations": {

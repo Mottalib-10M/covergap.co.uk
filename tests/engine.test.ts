@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import * as E from '../src/lib/engine/protection';
 import { P } from '../src/lib/engine/params';
-import LT from '../src/data/life-tables-2022-2024.json';
+import LT from '../src/data/life-tables-2023-2025.json';
 
 describe('ONS life tables', () => {
   it('holds 101 ages for both sexes in five areas', () => {
@@ -11,10 +11,10 @@ describe('ONS life tables', () => {
       expect((LT.areas as any)[a].ex[s].length).toBe(101);
     }
   });
-  it('reads the ONS 2022-2024 values as published (UK, men, 35: qx 0.00111, ex 45.23)', () => {
-    expect(E.qx(35, 'm')).toBeCloseTo(0.00111, 6);
-    expect(E.lifeExpectancy(35, 'm')).toBeCloseTo(45.23, 2);
-    expect(E.lifeExpectancy(0, 'f')).toBeCloseTo(83.02, 2);
+  it('reads the ONS 2023-2025 values as published (UK, men, 35: qx 0.001115, ex 45.45)', () => {
+    expect(E.qx(35, 'm')).toBeCloseTo(0.001115, 6);
+    expect(E.lifeExpectancy(35, 'm')).toBeCloseTo(45.45, 2);
+    expect(E.lifeExpectancy(0, 'f')).toBeCloseTo(83.25, 2);
   });
   it('payout chance is the product of yearly survival rates', () => {
     let s = 1; for (let a = 40; a < 65; a++) s *= 1 - E.qx(a, 'm');

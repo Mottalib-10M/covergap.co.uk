@@ -46,7 +46,7 @@ export function helpers(strict = false) {
     /** Link to an official source of the parameter file. */
     src: (key: SourceKey, text?: string) => { const s = P.sources[key]; return `<a href="${s.url}" target="_blank" rel="nofollow noopener noreferrer">${text ?? s.label.en}</a>`; },
     box: (title: string, html: string, kind: 'info' | 'tip' | 'warning' | 'example' = 'info') => `<div class="callout callout-${kind}"><span class="callout-title">${title}</span>${html}</div>`,
-    /** Chance that a term policy pays out (ONS 2022-2024). */
+    /** Chance that a term policy pays out (ONS 2023-2025). */
     odds: (age: number, term: number, sex: E.Sex, area: E.Area = 'uk') => E.payoutChance(age, term, sex, area),
   };
 }

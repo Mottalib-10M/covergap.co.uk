@@ -1,11 +1,11 @@
 /**
  * Cover Gap engine: pure functions, no network. Every statutory figure comes from `data/params-2026.json`
- * (GOV.UK, 2026/27) and every mortality rate from `data/life-tables-2022-2024.json` (ONS national life
- * tables 2022-2024). No insurance price exists anywhere in the engine: premiums are only ever typed by
+ * (GOV.UK, 2026/27) and every mortality rate from `data/life-tables-2023-2025.json` (ONS national life
+ * tables 2023-2025). No insurance price exists anywhere in the engine: premiums are only ever typed by
  * the user, from their own quote.
  */
 import { P } from './params';
-import LT from '../../data/life-tables-2022-2024.json';
+import LT from '../../data/life-tables-2023-2025.json';
 
 export type Sex = 'm' | 'f';
 export type Area = 'uk' | 'england' | 'wales' | 'scotland' | 'ni';

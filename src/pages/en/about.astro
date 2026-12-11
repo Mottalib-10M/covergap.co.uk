@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { LAST_UPDATED, AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { displayDate } from '../../lib/format';
@@ -24,9 +24,9 @@ const nSrc = Object.keys(h.P.sources).length;
     <h2>What we are not</h2>
     <p>We are not an insurer, a broker, a comparison site, a financial adviser or the DWP. We do not arrange insurance, we do not recommend a product or a provider and nothing here is a personal recommendation. Whether a policy suits you, and whether an insurer will accept you, are for the insurer or an FCA-authorised adviser. Benefit claims are made only on GOV.UK.</p>
     <h2>How the site is paid for</h2>
-    <p>It is free and needs no account, no email and no phone number. We sell no policies, take no commission and pass no details to anyone. If advertising is added one day it will never sit above a calculator, and it cannot use what you type, because nothing you type leaves your browser.</p>
+    <p>No insurer, broker or comparison site pays Cover Gap, and no quote request is collected or resold: the calculators have no form to fill in. The sums you enter (salary, mortgage, savings, ages) are worked out on your own device, so no insurer ever sees them. Should advertising appear later, it will stay below the calculators and will never be tied to a policy or provider named in the results.</p>
     <h2>Tell us when a figure is wrong</h2>
-    <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the page, the values you entered and the source you rely on. The <a href={route('editorial', lang)}>editorial policy</a> explains how a correction is made. The site has {n} indexed pages, listed in the footer.</p>
-    <p class="text-sm text-navy-600">Rates last read on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-GB')}</time>.</p>
+    <p>If a benefit rate looks out of date, or a payout chance does not match the ONS table, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Name the rate in question (Statutory Sick Pay, New Style ESA, Bereavement Support Payment, Funeral Expenses Payment) or, for a payout chance, the age, sex and UK nation you chose, with the DWP or ONS page you checked. Corrections follow the steps in the <a href={route('editorial', lang)}>editorial policy</a>. All {n} pages of the site are listed in the footer.</p>
+    <p class="text-sm text-navy-600">Rates last read on <time datetime={h.P.retrieved_at}>{displayDate(h.P.retrieved_at, 'en-GB')}</time>.</p>
   </div>
 </PageLayout>
