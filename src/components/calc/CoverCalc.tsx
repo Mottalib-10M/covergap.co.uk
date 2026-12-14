@@ -29,7 +29,7 @@ import Toggle from '../ui/Toggle';
 import { coverNeed, payoutChance, AREAS, AREA_LABEL, type Area, type Sex } from '../../lib/engine/protection';
 import { P } from '../../lib/engine/params';
 import { formatMoney, formatPercent, formatNumber } from '../../lib/format';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 import MentionExemple from './MentionExemple';
 import { resultatExemple, resumeRepli } from '../../lib/libelles-trame';
 import { COVER_DEFAULTS, article, type Partner } from '../../lib/cover-defaults';
@@ -122,7 +122,7 @@ export default function CoverCalc(p: Props) {
   const r = useMemo(() => coverNeed({ mortgage, debts, funeral, income, years, extra, savings, deathInService: dis, existing, partner, children, countBsp: true }), [mortgage, debts, funeral, income, years, extra, savings, dis, existing, partner, children]);
   const term = Math.max(1, Math.round(years));
   const odds = useMemo(() => payoutChance(age, term, sex, area), [age, term, sex, area]);
-  const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
+  const share = () => { try { navigator.clipboard.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${p.idPrefix ?? 'cv'}-${x}`;
   const row = (label: string, x: string, strong = false) => (
     <tr key={label} className={strong ? 'total' : ''}><td className="pr-2 text-navy-700">{label}</td><td className="tabular-nums whitespace-nowrap text-right text-navy-900">{x}</td></tr>
